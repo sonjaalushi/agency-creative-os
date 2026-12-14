@@ -12,7 +12,7 @@ Internal platform for a performance creative agency: private client workspaces, 
 | Demo login | `admin@demo.agency` (agency_admin) · `staff@demo.agency` (agency_staff) — passwords handed over privately, **not** in git. Change them (Supabase → Auth → Users) before sharing the URL widely. |
 | Demo data | "RYZE — demo" (submitted questionnaire, published v1 per PDF p.9) and "Empty client — demo". Both are fictional and flagged in the UI. |
 
-Phase 1 scope only: no AI/LLM calls, no live Meta/Triple Whale/TikTok connections, modules 01–06 shown as disabled roadmap items.
+Phase 1 scope only: no AI/LLM calls, no live Meta/Triple Whale/TikTok connections, modules 01–06 shown as read-only design pages (`src/roadmap/modules.ts`) — nothing built, nothing saved. Intro for the agency owner: `docs/INTRO-CHANTAL.md`.
 
 ## Run locally
 

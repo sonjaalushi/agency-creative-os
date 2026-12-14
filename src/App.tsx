@@ -12,6 +12,7 @@ import Foundation from '@/pages/Foundation';
 import Naming from '@/pages/Naming';
 import Team from '@/pages/Team';
 import ClientForm from '@/pages/ClientForm';
+import Roadmap from '@/pages/Roadmap';
 
 function Home() {
   const clients = useClients();
@@ -42,6 +43,8 @@ function Agency() {
       <Route path="/c/:clientId/assets" element={<Shell><Assets /></Shell>} />
       <Route path="/c/:clientId/foundation" element={<Shell><Foundation /></Shell>} />
       <Route path="/c/:clientId/naming" element={<Shell><Naming /></Shell>} />
+      <Route path="/c/:clientId/roadmap/:slug" element={<Shell><Roadmap /></Shell>} />
+      <Route path="/roadmap/:slug" element={<Shell><Roadmap /></Shell>} />
       <Route path="/team" element={<Shell><Team /></Shell>} />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>

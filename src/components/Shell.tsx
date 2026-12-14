@@ -5,9 +5,8 @@ import { useClients } from '@/lib/api';
 import { useAuth } from '@/lib/auth';
 import { friendlyError, rpc, supabase } from '@/lib/supabase';
 import { Button, Dialog, ErrorBox, Field, cn } from './ui';
+import { MODULES } from '@/roadmap/modules';
 
-const ROADMAP = ['01 · Naming convention', '02 · Internal intelligence', '03 · External intelligence',
-  '04 · Creative strategy', '05 · Copywriting', '06 · Video reviewer & QA'];
 
 export function Shell({ children }: { children: ReactNode }) {
   const { clientId } = useParams();
@@ -48,11 +47,13 @@ export function Shell({ children }: { children: ReactNode }) {
 
         <div className="mt-6 space-y-1" aria-label="Roadmap">
           <p className="mb-1 px-3 text-[10px] font-bold uppercase tracking-widest text-mint-200">Next modules · Roadmap</p>
-          {ROADMAP.map((r) => (
-            <div key={r} aria-disabled="true" title="Roadmap — not available in Phase 1"
-              className="flex cursor-not-allowed items-center justify-between rounded-lg px-3 py-1.5 text-xs text-mint-200/60">
-              <span>{r}</span><span className="rounded bg-forest-700 px-1.5 text-[9px] uppercase">Roadmap</span>
-            </div>
+          {MODULES.map((m) => (
+            <NavLink key={m.slug} to={current ? `/c/${current.id}/roadmap/${m.slug}` : `/roadmap/${m.slug}`}
+              title="Planned design — not built yet"
+              className={({ isActive }) => cn('flex items-center justify-between rounded-lg px-3 py-1.5 text-xs transition-colors',
+                isActive ? 'bg-forest-600 text-white' : 'text-mint-200/80 hover:bg-forest-700')}>
+              <span>{m.no} · {m.title}</span><span className="rounded bg-forest-700 px-1.5 text-[9px] uppercase">Design</span>
+            </NavLink>
           ))}
         </div>
 
