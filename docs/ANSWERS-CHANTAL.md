@@ -8,7 +8,6 @@
 - **A custom web app, made only for your agency.** I build it with AI coding assistants and review and test every change myself.
 - **Coding tools:** we switch between **Claude Code** and **Codex**, whichever fits the task better. Both follow the same project rules file, and the same automatic checks run on every change, so the result is consistent whichever tool wrote it.
 - **AI inside the platform (later modules):** the model is **chosen per task**, for example one model for research and another for copywriting. The platform calls AI through one central point, so switching models doesn't mean rebuilding. Nothing is automated until you approve the prompts.
-- **Why not no-code tools (Airtable, Notion, Bubble)?** They're fast to start but break down on what you need: private files, approved versions that can't be changed, automatic data imports, and owning the code.
 
 ## 2. Database and logins (now)
 | | What we use now | Cost |
@@ -83,22 +82,40 @@ We use free plans wherever they're good enough. Free limits are as of today; we 
 **The only cost to expect:** the Supabase paid plan (about $25/month) once real client data goes in, because the free plan has no backups and pauses when unused. Before that, everything stays €0.
 
 ## 7. Cost and timeline
-**What's built so far (the Module 00 demo): free of charge**, so you can test how it works.
+Rate: **€70/h**. I build with AI and review and test every step myself. Hours are shown as a minimum and maximum so the plan stays realistic. The calendar assumes 1–2 hours of work a day.
 
-From here on, I build with AI and review and test every step myself. Rate: **€70/h**. Hours are shown as a minimum and maximum so the plan stays realistic.
-
+### Module 00: Client Foundation (what you asked for)
 | Step | Hours (min–max) | Calendar (min–max) | Cost (min–max) |
 |---|---|---|---|
-| Module 00: your feedback + handover | 6–12 h | 1–3 weeks | €420–840 |
-| Module 01: Naming | 8–14 h | 1–3 weeks | €560–980 |
-| Module 02, step 1: performance data from CSV | 12–18 h | 1.5–4 weeks | €840–1,260 |
-| Module 02, step 2: direct Meta + Triple Whale | 14–22 h | 2–5 weeks, plus Meta's approval time | €980–1,540 |
-| **Total** | **40–66 h** | — | **€2,800–4,620** |
-| Monthly support (optional, after launch) | 2–6 h/month | — | €140–420/month |
+| Build and live demo | ✅ done | — | **Free of charge**, so you can test how it works |
+| Your feedback round and changes | 4–8 h | 1–2 weeks | €280–560 |
+| Move to your accounts and set up your team | 2–4 h | 2–4 days | €140–280 |
+| **Module 00 total** | **6–12 h** | **1–3 weeks** | **€420–840** |
 
-The calendar assumes 1–2 hours of work a day. Changes beyond the agreed scope are billed at €70/h.
+### Next modules: rough estimates for planning only
+These aren't quotes. Each module gets a proper quote once we've agreed its details, and the AI modules (03–06) once your prompts are ready.
 
-**Your own running costs:** €0 during testing. Later: the database at about $25/month, and the AI subscription used for development (yours, about $20–200/month).
+| Module | Hours (min–max) | Calendar (min–max) | Cost (min–max) |
+|---|---|---|---|
+| 01 · Naming convention | 8–14 h | 1–3 weeks | €560–980 |
+| 02 · Performance data, step 1: CSV | 12–18 h | 1.5–4 weeks | €840–1,260 |
+| 02 · Performance data, step 2: direct Meta + Triple Whale | 14–22 h | 2–5 weeks, plus Meta's approval time | €980–1,540 |
+| 03 · External intelligence (competitor ads, e.g. from Atria) | 16–28 h | 2–6 weeks | €1,120–1,960 |
+| 04 · Creative strategy (weekly AI brief + your approval) | 16–30 h | 2–6 weeks | €1,120–2,100 |
+| 05 · Copywriting (AI scripts from approved angles) | 14–24 h | 1.5–5 weeks | €980–1,680 |
+| 06 · Video reviewer & QA | 24–40 h | 2.5–8 weeks | €1,680–2,800 |
+| **All next modules together** | **104–176 h** | — | **€7,280–12,320** |
+
+Video QA has the widest range: it depends on how much of the review can be automated reliably.
+
+### After launch
+| | Hours | Cost |
+|---|---|---|
+| Monthly support (optional) | 2–6 h/month | €140–420/month |
+
+Changes beyond the agreed scope of a module are billed at €70/h.
+
+**Your own running costs:** €0 during testing. Later: the database at about $25/month, and the AI subscription used for development (yours, about $20–200/month). The AI modules (03–06) will also have AI usage costs per task, which we'll estimate once the prompts are final.
 
 ---
 
