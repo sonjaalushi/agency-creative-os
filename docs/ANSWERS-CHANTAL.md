@@ -108,7 +108,6 @@ These aren't quotes. Each module gets a proper quote once we've agreed its detai
 | 04 · Creative strategy (weekly AI brief + your approval) | 16–30 h | 2–6 weeks | €1,120–2,100 |
 | 05 · Copywriting (AI scripts from approved angles) | 14–24 h | 1.5–5 weeks | €980–1,680 |
 | 06 · Video reviewer & QA | 24–40 h | 2.5–8 weeks | €1,680–2,800 |
-| **All next modules together** | **104–176 h** | — | **€7,280–12,320** |
 
 Video QA has the widest range: it depends on how much of the review can be automated reliably.
 
