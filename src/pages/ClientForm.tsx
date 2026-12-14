@@ -23,7 +23,17 @@ export default function ClientForm() {
     const { data, error } = await supabase.functions.invoke('client-upload', {
       body: { token, file_name: file.name, size: file.size, mime: file.type || 'application/octet-stream' },
     });
-    if (error) throw new Error('Upload not available right now — please paste a link instead.');
+    if (error) {
+      let code = '';
+      try { code = (await (error as { context?: Response }).context?.json())?.error ?? ''; } catch { /* not JSON */ }
+      const msg: Record<string, string> = {
+        file_type_not_allowed: 'This file type is not allowed. Please upload documents, images, PDFs or videos — or paste a link instead.',
+        file_too_large_or_invalid: 'Files must be 50 MB or smaller.',
+        already_submitted: 'This questionnaire has already been submitted, so files can no longer be added.',
+        link_invalid: 'This link is no longer active. Please ask your agency for a new one.',
+      };
+      throw new Error(msg[code] ?? 'Upload not available right now — please paste a link instead.');
+    }
     const { path, upload_token } = data as { path: string; upload_token: string };
     const up = await supabase.storage.from('client-files').uploadToSignedUrl(path, upload_token, file, { contentType: file.type });
     if (up.error) throw new Error(up.error.message);

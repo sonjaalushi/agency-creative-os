@@ -205,6 +205,9 @@ function Repeat({ value, onChange, render, blank, max, addLabel }: {
   );
 }
 
+// Same list as the client-upload Edge Function (server is the real guard).
+const BLOCKED_FILE = /\.(exe|bat|cmd|sh|js|msi|dll|scr|com|ps1|jar|app|html?|svg)$/i;
+
 function FileList({ files, onChange, uploader }: { files: FileRef[]; onChange: (v: FileRef[]) => void; uploader: (f: File, field: string) => Promise<FileRef> }) {
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
@@ -213,6 +216,7 @@ function FileList({ files, onChange, uploader }: { files: FileRef[]; onChange: (
     e.target.value = '';
     if (!f) return;
     if (f.size > MAX_FILE) return setErr('Files must be 50 MB or smaller.');
+    if (BLOCKED_FILE.test(f.name)) return setErr('This file type is not allowed. Please upload documents, images, PDFs or videos — or paste a link instead.');
     setBusy(true); setErr(null);
     try { onChange([...files, await uploader(f, 'assets')]); } catch (x) { setErr((x as Error).message); } finally { setBusy(false); }
   }
