@@ -52,36 +52,45 @@ Both steps fill the same tables, so moving to Step 2 needs no rebuild.
 
 That's about **2–4 hours a month** for Module 00, and about **4–6 hours a month** once data connections are live. It can be a small monthly support plan, or charged per hour when needed.
 
-## 6. Cost and timeline
-**Running costs:** we start on **free plans** (website, code, database). We'll pick the paid database plan once we use it with real clients.
+## 6. Tools and hosting: options compared
+We use free plans wherever they're good enough. Free limits are as of today; we check them again before deciding.
 
-The free database plan has two limits:
-- It **pauses after a week without use.** Waking it up takes a click.
-- It has **no automatic daily backups.**
+| Need | Option | Free plan | Good for us? |
+|---|---|---|---|
+| **Website hosting** | **Cloudflare Pages** (in use) | Free, unlimited visits, includes commercial use | ✅ **Keep.** Free for good |
+| | Vercel | The free plan is for non-commercial use only | ✗ |
+| | Netlify | Free with monthly limits | ≈ Works, no advantage |
+| **Database + logins + security rules** | **Supabase** (in use, EU) | Free: 500 MB data, 1 GB files, 50,000 users. Pauses after 7 days unused, no backups | ✅ **Keep.** Database, logins, private files and access rules in one place. Paid plan (about $25/month) only once real client data goes in |
+| | Cloudflare D1 | Free, about 5 GB | ✗ Has no logins or access rules built in; we'd rebuild those ourselves |
+| | Neon (Postgres) | Free, about 0.5 GB | ✗ A database only, with no logins or file storage |
+| | Firebase (Google) | Free plan available | ✗ Harder to keep data rules strict, and tied to Google |
+| | Airtable / Notion | Free plans | ✗ No real security rules, versioning or automatic data imports |
+| **Files** (brand books, scripts, research) | **Supabase Storage** (in use) | 1 GB free | ✅ Enough for now |
+| **Big video files** (later, for video QA) | Cloudflare R2 | 10 GB free, no download fees | ✅ **Add later** for videos |
+| **Code** | **GitHub** (in use) | Free private repository | ✅ Keep |
+| **Automatic deploys** | **GitHub Actions → Cloudflare** (in use) | Free | ✅ Keep |
 
-That's fine for testing, but not for real client data.
+**Decision:** keep **Cloudflare + Supabase + GitHub**. All three are free today, and moving away from any of them would mean rebuilding work that's already done.
 
-**Build time and price.** I build with AI, which writes most of the code, and review and test every step myself. My hours go to planning, reviewing, testing and our feedback rounds. Rate: **€70/h**. Each step can also be agreed as a fixed price.
+**The only cost to expect:** the Supabase paid plan (about $25/month) once real client data goes in, because the free plan has no backups and pauses when unused. Before that, everything stays €0.
 
-| Step | Working hours | Calendar (1–2 h/day) | At €70/h | Fixed price |
-|---|---|---|---|---|
-| **Module 00, Client Foundation:** built, live demo ready now | — | — | — | [build price] |
-| Module 00: your feedback and changes | 4–8 h | about 1 week | €280–560 | €600 (together with the next row) |
-| Module 00: move to your accounts and set up your team | 2–4 h | 2–3 days | €140–280 | (included above) |
-| Module 01: Naming (once we have your naming rules) | 8–14 h | 1.5–2 weeks | €560–980 | €900 |
-| Module 02, step 1: performance data from CSV | 12–18 h | 2–2.5 weeks | €840–1,260 | €1,100 |
-| Module 02, step 2: direct Meta + Triple Whale connection | 14–22 h | 2–3 weeks, plus Meta's approval time | €980–1,540 | €1,300 |
-| Monthly support (optional) | 3 h included | — | — | €210/month, extra hours €70 |
+## 7. Cost and timeline
+**What's built so far (the Module 00 demo): free of charge**, so you can test how it works.
 
-Changes beyond the agreed scope of a step are billed at €70/h.
+From here on, I build with AI and review and test every step myself. Rate: **€70/h**. Hours are shown as a minimum and maximum so the plan stays realistic.
 
-**Your own running costs**
+| Step | Hours (min–max) | Calendar (min–max) | Cost (min–max) |
+|---|---|---|---|
+| Module 00: your feedback + handover | 6–12 h | 1–3 weeks | €420–840 |
+| Module 01: Naming | 8–14 h | 1–3 weeks | €560–980 |
+| Module 02, step 1: performance data from CSV | 12–18 h | 1.5–4 weeks | €840–1,260 |
+| Module 02, step 2: direct Meta + Triple Whale | 14–22 h | 2–5 weeks, plus Meta's approval time | €980–1,540 |
+| **Total** | **40–66 h** | — | **€2,800–4,620** |
+| Monthly support (optional, after launch) | 2–6 h/month | — | €140–420/month |
 
-| What | Cost |
-|---|---|
-| Website, code storage, database | Free plans for now. Database about $25/month once used with real client data (adds daily backups) |
-| AI subscription used for development | Paid by you, from about $20 to about $200/month depending on usage |
-| Your own web address (optional) | About €15/year |
+The calendar assumes 1–2 hours of work a day. Changes beyond the agreed scope are billed at €70/h.
+
+**Your own running costs:** €0 during testing. Later: the database at about $25/month, and the AI subscription used for development (yours, about $20–200/month).
 
 ---
 
