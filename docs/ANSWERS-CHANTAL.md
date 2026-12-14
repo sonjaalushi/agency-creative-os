@@ -61,18 +61,27 @@ The free database plan has two limits:
 
 That's fine for testing, but not for real client data.
 
-**Build time.** These are working hours; the calendar time assumes 1–2 hours of work a day.
+**Build time and price.** I build with AI, which writes most of the code, and review and test every step myself. My hours go to planning, reviewing, testing and our feedback rounds. Rate: **€70/h**. Each step can also be agreed as a fixed price.
 
-| Step | Working hours | Calendar time |
-|---|---|---|
-| **Module 00, Client Foundation:** live demo **ready now** | — | — |
-| Module 00: your feedback and changes | 6–10 h | about 1 week |
-| Module 00: move to your accounts and set up your team | 3–4 h | 2–3 days |
-| Module 01, Naming (once we have your naming rules) | 12–20 h | 2–3 weeks |
-| Module 02, step 1: performance data from CSV | 20–30 h | 3–4 weeks |
-| Module 02, step 2: direct Meta + Triple Whale connection | 20–30 h | 3–4 weeks (Meta's approval runs in parallel) |
+| Step | Working hours | Calendar (1–2 h/day) | At €70/h | Fixed price |
+|---|---|---|---|---|
+| **Module 00, Client Foundation:** built, live demo ready now | — | — | — | [build price] |
+| Module 00: your feedback and changes | 4–8 h | about 1 week | €280–560 | €600 (together with the next row) |
+| Module 00: move to your accounts and set up your team | 2–4 h | 2–3 days | €140–280 | (included above) |
+| Module 01: Naming (once we have your naming rules) | 8–14 h | 1.5–2 weeks | €560–980 | €900 |
+| Module 02, step 1: performance data from CSV | 12–18 h | 2–2.5 weeks | €840–1,260 | €1,100 |
+| Module 02, step 2: direct Meta + Triple Whale connection | 14–22 h | 2–3 weeks, plus Meta's approval time | €980–1,540 | €1,300 |
+| Monthly support (optional) | 3 h included | — | — | €210/month, extra hours €70 |
 
-Price: **[your hourly rate or fixed price]**. Monthly support: **[your price]**.
+Changes beyond the agreed scope of a step are billed at €70/h.
+
+**Your own running costs**
+
+| What | Cost |
+|---|---|
+| Website, code storage, database | Free plans for now. Database about $25/month once used with real client data (adds daily backups) |
+| AI subscription used for development | Paid by you, from about $20 to about $200/month depending on usage |
+| Your own web address (optional) | About €15/year |
 
 ---
 
