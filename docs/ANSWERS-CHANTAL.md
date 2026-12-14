@@ -86,7 +86,7 @@ We use free plans wherever they're good enough. Free limits are as of today; we 
 **Cost:** €0 while testing. Once real client data goes in, the paid database (needed for backups) is covered by the Managed plan (section 5). You don't pay these tools separately.
 
 ## 7. Cost and timeline
-Rate: **€70/h**. I build with AI and review and test every step myself. Hours are shown as a minimum and maximum so the plan stays realistic. The calendar assumes 1–2 hours of work a day.
+Rate: **€70/h**. I build with AI and review and test every step myself. Hours are shown as a minimum and maximum so the plan stays realistic. **These are rough estimates for now. The real time can be less or more.** I track the hours actually worked and bill only those. The calendar assumes 1–2 hours of work a day.
 
 ### Module 00: Client Foundation (what you asked for)
 | Step | Hours (min–max) | Calendar (min–max) | Cost (min–max) |
