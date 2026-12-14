@@ -5,14 +5,22 @@
 ---
 
 ## 1. How we build it
-- **A custom web app, made only for your agency.** I build it with Claude Code, an AI coding assistant, and review and test every change myself. The AI only helps while building. The platform doesn't need it to run.
+- **A custom web app, made only for your agency.** I build it with AI coding assistants and review and test every change myself.
+- **Coding tools:** we switch between **Claude Code** and **Codex**, whichever fits the task better. Both follow the same project rules file, and the same automatic checks run on every change, so the result is consistent whichever tool wrote it.
+- **AI inside the platform (later modules):** the model is **chosen per task**, for example one model for research and another for copywriting. The platform calls AI through one central point, so switching models doesn't mean rebuilding. Nothing is automated until you approve the prompts.
 - **Why not no-code tools (Airtable, Notion, Bubble)?** They're fast to start but break down on what you need: private files, approved versions that can't be changed, automatic data imports, and owning the code.
-- **Why not ChatGPT/Codex instead?** It would work too. It's a choice of tool, not of result. One toolchain keeps things simpler.
 
-## 2. Where everything is stored
-- **One private database in the EU (Frankfurt).** It holds clients, questionnaire answers, research, the approved foundation, every published version, and later the ad performance data.
-- **Files** (brand books, scripts, research, winning ads) sit in private storage in the same place. There are no public links, and the limit is 50 MB per file.
-- **Who sees what:** only your team, each person with their own login. Clients never get an account; they only use their private questionnaire link.
+## 2. Database and logins (now)
+| | What we use now | Cost |
+|---|---|---|
+| **Database** | Supabase, a standard Postgres database hosted in the EU (Frankfurt) | Free plan while testing |
+| **Files** | Supabase private storage: no public links, max 50 MB per file | Free (1 GB) |
+| **Logins** | Supabase login: email and password, with "Forgot password?". **Invite only:** nobody gets in without being added by an admin | Free (up to 50,000 users) |
+| **Roles** | Admin (everything, including publishing and inviting) and Staff (everything except publishing) | — |
+| **Clients** | No account. They use a private questionnaire link that expires after 30 days and can be revoked | — |
+| **Security** | Access rules are enforced inside the database itself, not just hidden in the screens | — |
+
+**Later, if needed:** Google sign-in and two-step login can be switched on in the same login system, with no rebuild. We move to the paid database plan (about $25/month) when real client data goes in, for daily backups.
 
 ## 3. Meta and Triple Whale
 **This isn't part of Module 00.** Module 00 only records which accounts belong to each client. Here's how the later data module will work, in two steps:

@@ -1,4 +1,4 @@
-# CLAUDE.md — Agency Creative OS
+# CLAUDE.md / AGENTS.md — Agency Creative OS (identical files: Claude Code reads CLAUDE.md, Codex reads AGENTS.md)
 
 ## Architecture (one screen)
 Vite + React + TS SPA on Cloudflare Pages → Supabase (EU). Business rules live in Postgres: RLS for reads, **security-definer RPCs** for every state change, triggers for invariants. One Edge Function (`client-upload`) holds the only server secret use (service role → signed upload URLs).
