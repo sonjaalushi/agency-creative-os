@@ -48,7 +48,7 @@ Both steps fill the same tables, so moving to Step 2 needs no rebuild.
 ## 5. Ownership and maintenance: Managed plan
 I host and look after everything for you, so there's nothing for you to set up or manage, and you still own it all.
 
-**Managed plan: €150/month**
+**Managed plan: €200/month**
 - Hosting, EU database with daily backups, code storage
 - Monitoring, security updates, backup checks
 - Keeping up with platform changes (for example when Meta or Triple Whale update their systems)
@@ -115,7 +115,7 @@ Video QA has the widest range: it depends on how much of the review can be autom
 ### After launch
 | | Cost |
 |---|---|
-| Managed plan: hosting, database with backups, code, monitoring, updates (see section 5) | **€150/month** |
+| Managed plan: hosting, database with backups, code, monitoring, updates (see section 5) | **€200/month** |
 | Small fixes, changes, new requests | €70/h, only when you ask |
 | AI usage (development and AI features) | Paid by you directly, depending on use |
 
