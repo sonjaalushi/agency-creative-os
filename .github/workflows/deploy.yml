@@ -1,0 +1,31 @@
+name: Deploy (Cloudflare Pages)
+# main -> production (agency-creative-os.pages.dev); any other branch/PR -> preview URL.
+# Repo settings needed: secret CLOUDFLARE_API_TOKEN (Pages: Edit), variables CLOUDFLARE_ACCOUNT_ID,
+# VITE_SUPABASE_URL, VITE_SUPABASE_ANON_KEY (public values only).
+on:
+  push:
+    branches: ['**']
+  workflow_dispatch:
+permissions:
+  contents: read
+  deployments: write
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
+      VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: bash scripts/verify.sh
+      - uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy dist --project-name agency-creative-os --branch ${{ github.ref_name }}
