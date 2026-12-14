@@ -19,7 +19,7 @@
 | **Clients** | No account. They use a private questionnaire link that expires after 30 days and can be revoked | — |
 | **Security** | Access rules are enforced inside the database itself, not just hidden in the screens | — |
 
-**Later, if needed:** Google sign-in and two-step login can be switched on in the same login system, with no rebuild. We move to the paid database plan (about $25/month) when real client data goes in, for daily backups.
+**Later, if needed:** Google sign-in and two-step login can be switched on in the same login system, with no rebuild. When real client data goes in, we move to the paid database plan for daily backups. It's included in the Managed plan (section 5).
 
 ## 3. Meta and Triple Whale
 **This isn't part of Module 00.** Module 00 only records which accounts belong to each client. Here's how the later data module will work, in two steps:
@@ -45,19 +45,23 @@ Both steps fill the same tables, so moving to Step 2 needs no rebuild.
   4. It goes live. If something is wrong, we roll back in one click.
 - **How long:** a new question in the questionnaire takes minutes; small changes take 1–4 hours.
 
-## 5. Ownership and maintenance
-**Ownership is your choice.** Everything can sit in accounts under your agency's name: the code, the database and the files. There are no licences and no lock-in, and any developer could take over. Tell me which accounts you want it in and I'll move it.
+## 5. Ownership and maintenance: Managed plan
+I host and look after everything for you, so there's nothing for you to set up or manage, and you still own it all.
 
-**Maintenance.** Once it's live, a platform like this needs a little regular care:
+**Managed plan: €150/month**
+- Hosting, EU database with daily backups, code storage
+- Monitoring, security updates, backup checks
+- Keeping up with platform changes (for example when Meta or Triple Whale update their systems)
+- **You own the code and all data.** On request, I move everything to your own accounts at any time.
 
-| What | Why | How often |
-|---|---|---|
-| Security and software updates | The tools it's built on release fixes | Monthly |
-| Checking backups and that everything runs | To catch problems before you notice them | Monthly |
-| Platform changes (Meta, Triple Whale) | They retire old versions of their APIs every year or two | When announced |
-| Small fixes and tweaks | Normal day-to-day requests | As needed |
+**Not included, billed separately:**
+- **Small fixes, changes and new requests:** €70/h, only when you ask for them.
+- **AI usage:** the AI tools for development and, later, AI inside the platform. Paid directly by you, because it depends on how much is used.
+- **Your own tool subscriptions** (Triple Whale, Atria, Meta ads).
 
-That's about **2–4 hours a month** for Module 00, and about **4–6 hours a month** once data connections are live. It can be a small monthly support plan, or charged per hour when needed.
+Because I'll be storing your clients' data, we'll sign a short data-protection (GDPR) agreement.
+
+**When it starts:** testing stays on free plans at **€0**. The Managed plan starts when real client data goes in, which is when daily backups are needed.
 
 ## 6. Tools and hosting: options compared
 We use free plans wherever they're good enough. Free limits are as of today; we check them again before deciding.
@@ -79,7 +83,7 @@ We use free plans wherever they're good enough. Free limits are as of today; we 
 
 **Decision:** keep **Cloudflare + Supabase + GitHub**. All three are free today, and moving away from any of them would mean rebuilding work that's already done.
 
-**The only cost to expect:** the Supabase paid plan (about $25/month) once real client data goes in, because the free plan has no backups and pauses when unused. Before that, everything stays €0.
+**Cost:** €0 while testing. Once real client data goes in, the paid database (needed for backups) is covered by the Managed plan (section 5). You don't pay these tools separately.
 
 ## 7. Cost and timeline
 Rate: **€70/h**. I build with AI and review and test every step myself. Hours are shown as a minimum and maximum so the plan stays realistic. The calendar assumes 1–2 hours of work a day.
@@ -109,13 +113,13 @@ These aren't quotes. Each module gets a proper quote once we've agreed its detai
 Video QA has the widest range: it depends on how much of the review can be automated reliably.
 
 ### After launch
-| | Hours | Cost |
-|---|---|---|
-| Monthly support (optional) | 2–6 h/month | €140–420/month |
+| | Cost |
+|---|---|
+| Managed plan: hosting, database with backups, code, monitoring, updates (see section 5) | **€150/month** |
+| Small fixes, changes, new requests | €70/h, only when you ask |
+| AI usage (development and AI features) | Paid by you directly, depending on use |
 
-Changes beyond the agreed scope of a module are billed at €70/h.
-
-**Your own running costs:** €0 during testing. Later: the database at about $25/month, and the AI subscription used for development (yours, about $20–200/month). The AI modules (03–06) will also have AI usage costs per task, which we'll estimate once the prompts are final.
+Changes beyond the agreed scope of a module are billed at €70/h. **During testing, everything is €0.**
 
 ---
 
@@ -127,4 +131,4 @@ Changes beyond the agreed scope of a module are billed at €70/h.
 5. **History.** How far back the data should go when we first connect (3, 6 or 12 months?).
 6. **Storing connection keys (for Step 2 only).** For automatic syncing, the platform has to keep Meta and Triple Whale access keys. They'd sit in an encrypted vault that only the sync can read; no person can view them, not even admins. Is that OK with you? Today's rule is "no keys stored anywhere", so this needs your yes.
 
-7. **Ownership.** Which accounts should the platform live in: yours, or should I keep hosting it for you?
+7. **Managed plan.** Are you happy for me to host it under the Managed plan, or would you prefer it in your own accounts from the start?
