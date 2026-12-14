@@ -4,7 +4,7 @@ import { useClients } from '@/lib/api';
 import { configError, supabase } from '@/lib/supabase';
 import { Shell } from '@/components/Shell';
 import { Empty, ErrorBox, Loading } from '@/components/ui';
-import Login from '@/pages/Login';
+import Login, { SetNewPassword } from '@/pages/Login';
 import Overview from '@/pages/Overview';
 import Questionnaire from '@/pages/Questionnaire';
 import Assets from '@/pages/Assets';
@@ -23,8 +23,9 @@ function Home() {
 }
 
 function Agency() {
-  const { session, loading, context, contextLoading } = useAuth();
+  const { session, loading, context, contextLoading, recovering, endRecovery } = useAuth();
   if (loading || (session && contextLoading)) return <Loading />;
+  if (session && recovering) return <SetNewPassword onDone={endRecovery} />;
   if (!session) return <Login />;
   if (context && context.memberships.length === 0) {
     return (
