@@ -12,7 +12,7 @@ Modules 02–04 need ad performance data from Meta and Triple Whale, and later T
 | C. A paid connector service (Supermetrics, Windsor, Fivetran) feeding our database or a sheet | Low | Daily | Usually charged per source/account, adds up with client count | Medium: data passes through a third party | ✗ For now; revisit if sources go beyond ~5 |
 
 ## Decision
-Option B, with Option A kept as the fallback. Every source gets a **connector** that follows one contract (see `10-layers/integrations.md`). Each connector:
+**First test: Option A (CSV upload)**, decided with Sonja on 2026-12-14. It needs no approvals and proves the data is useful. Then **Option B** for regular use, with Option A kept as the fallback. Every source gets a **connector** that follows one contract (see `10-layers/integrations.md`). Each connector:
 - reads only, with read-only permissions;
 - runs on a schedule;
 - writes into the same standard tables.
