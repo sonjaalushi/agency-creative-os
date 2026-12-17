@@ -31,6 +31,10 @@ grep -q "foundation_versions_immutable" supabase/migrations/*.sql || fail "immut
 echo "▶ anon may execute only the token RPCs"
 grep -E "grant execute .* to anon" supabase/migrations/*.sql | grep -vE "get_questionnaire_by_token|save_questionnaire_by_token" && fail "extra anon grant" || true
 
+echo "▶ Every agent in .claude/agents/ pins a model"
+for f in .claude/agents/*.md; do
+  grep -Eq '^model: (opus|sonnet|haiku|inherit)$' "$f" || fail "$f has no model: line (opus|sonnet|haiku)"
+done
 echo "▶ AGENTS.md (Codex) matches CLAUDE.md (Claude Code)"
 cmp -s CLAUDE.md AGENTS.md || fail "AGENTS.md and CLAUDE.md differ: edit one, copy to the other"
 

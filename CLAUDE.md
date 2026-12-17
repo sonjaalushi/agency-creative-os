@@ -29,6 +29,11 @@ Vite + React + TS SPA on Cloudflare Pages → Supabase (EU). Business rules live
 - Never put the service-role key in the frontend.
 - Run `bash scripts/verify.sh` before committing; run `supabase/tests/acceptance.sql` after a migration.
 
+## How we work with agents (see `docs/AGENT-WORKFLOW.md`)
+- Models: plan on Opus (`planner`), build on Sonnet (`implementer`), run checks on Haiku (`tester`), review the diff on Sonnet (`reviewer`). Agents live in `.claude/agents/`.
+- `/product-architect` here: profile **M** by default; L and the full council only for client-facing/regulated work or when asked.
+- `/autopilot` here: one fresh `implementer` per task with only its task + one layer doc; milestone review covers only the diff since the last milestone.
+
 ## Adding a module that reads the foundation
 ```ts
 const { data, error } = await supabase.rpc('get_published_foundation', { p_client: clientId }); // latest
