@@ -37,7 +37,7 @@
 
 **Why not MySQL?** MySQL would also cope with the volume. Postgres wins because it comes bundled with logins, file storage, server functions, row-level security and JSON support in one EU service, and because AI tools know it best.
 
-**Why EU when the clients are mostly US?** The agency operates from Europe, so EU storage keeps GDPR simple. Ad performance numbers are mostly not personal data, and the speed difference is negligible. If a US client ever requires US storage, we can add a separate US project.
+**Why EU when the clients are mostly US?** Supabase runs in both EU and US regions; the region is picked when a project is created. The agency operates from Europe, so EU storage keeps GDPR simple. Ad performance numbers are mostly not personal data, and the speed difference is negligible. If a US client ever requires US storage, we can add a separate US project.
 
 ## 3. How data comes in
 
@@ -60,15 +60,7 @@
 | Static ad images | Nano Banana (Google) or GPT Image (OpenAI): both handle on-image text well | ~$0.03–0.13 per image |
 | Video clips | One API key via **fal.ai** to test Veo 3.1, Kling 3/4 and Seedance 2.0 side by side | ~$0.03–0.40 per second of video |
 
-**Why the Kling videos looked weak.** It's usually the method, not only the model:
-- Text-to-video from a short prompt gives generic results.
-- What works better:
-  1. Make a still keyframe first: product image + brand style.
-  2. Animate it (image-to-video).
-  3. Use a structured shot prompt: subject, action, camera move, light, 5–8 seconds.
-  4. Generate 3–4 variants and pick the best.
-- The client foundation (Module 00) feeds these prompts automatically, so every video starts from the brand's real audience, tone and claims.
-- **Next step:** run a bake-off. The same 5 briefs go through 3 video models, and Chantal scores the results blind. Then we pick by evidence.
+**Next step:** run a bake-off. The same 5 briefs go through 3 video models, and Chantal scores the results blind. Then we pick by evidence.
 
 **Cost example:** a 30-second ad built from 4 clips of 8 seconds, with 4 variants each, is ~128 seconds of generation. That costs **~$13–50 per finished ad**, depending on the model.
 
@@ -86,11 +78,10 @@
 
 ## 6. Decisions for Chantal
 
-1. Keep data in the EU (recommended), or does a US client require US storage?
+1. Supabase offers both EU and US regions. Keep the main database in the EU (recommended), and add a US project only if a client requires US storage?
 2. Upgrade Supabase to Pro ($25/mo) when real client data goes in.
-3. Open a Claude API account (and fal.ai for media) in the agency's name, with spending caps.
-4. Run the video bake-off: pick 5 briefs and score 3 models.
-5. Share which tools your contacts use. We'll check them against this page.
+3. Run the video bake-off: pick 5 briefs and score 3 models.
+4. Share which tools your contacts use. We'll check them against this page.
 
 ---
 
