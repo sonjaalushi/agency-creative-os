@@ -82,7 +82,3 @@
 2. Upgrade Supabase to Pro ($25/mo) when real client data goes in.
 3. Run the video bake-off: pick 5 briefs and score 3 models.
 4. Share which tools your contacts use. We'll check them against this page.
-
----
-
-> **For Chantal's Claude.** Paste this page and ask: *"Act as a senior technical advisor for a small creative agency. Challenge this stack on cost, security, scalability and lock-in. Name anything missing or risky, and suggest cheaper alternatives only where they are as safe. Keep answers short and non-technical."*
