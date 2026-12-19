@@ -2,7 +2,7 @@
 
 **Date:** 19 Dec 2026
 **Scope:** the live app at https://agency-creative-os.pages.dev (demo client "RYZE — demo", agency admin login) and the code in `src/`.
-**Method:** combined the **Impeccable `audit`** (technical quality score), the **design-superpowers `design-review`** (visual quality, UX heuristics, WCAG 2.1 AA) and **Anthropic's `design-critique`** from the `design` plugin (first impression, usability, hierarchy, consistency); see section 6.
+**Method:** combined the **Impeccable `audit`** (technical quality score), the **design-superpowers `design-review`** (visual quality, UX heuristics, WCAG 2.1 AA) and **Anthropic's `design-critique`** from the `design` plugin (first impression, usability, hierarchy, consistency); see section 5.
 **Status:** findings only. No app code has been changed.
 
 ## How the audit was run
@@ -121,7 +121,7 @@ Reviewed from guide images 06, 09 and 22 and from `ClientForm.tsx`:
 
 After the fixes, re-run axe at 1440 and 390 px. The target is **zero axe violations** and **no horizontal overflow**, and the Impeccable score should reach about 16–17/20.
 
-## 6. Anthropic `design-critique` (design plugin)
+## 5. Anthropic `design-critique` (design plugin)
 
 A second opinion using Anthropic's critique framework. It confirms sections 1–2 and adds **6 new findings** (marked **NEW**).
 
@@ -176,6 +176,6 @@ Calm, trustworthy and clearly "agency-grade": the forest/mint palette and big bl
 
 > These 6 new findings fit in the existing fix order: next action, numbering and the assets summary go with **`clarify`/`layout`**. Page width and the status pill go with **`polish`**.
 
-## 5. Evidence
+## 6. Evidence
 
 The screenshots and the raw axe/layout report are in the session scratchpad, not in the repo. The screens can be re-captured at any time from the live app with the demo login.
