@@ -2,7 +2,7 @@
 
 **Date:** 19 Dec 2026
 **Scope:** the live app at https://agency-creative-os.pages.dev (demo client "RYZE — demo", agency admin login) and the code in `src/`.
-**Method:** combined the **Impeccable `audit`** (technical quality score) with the **design-superpowers `design-review`** (visual quality, UX heuristics, WCAG 2.1 AA).
+**Method:** combined the **Impeccable `audit`** (technical quality score), the **design-superpowers `design-review`** (visual quality, UX heuristics, WCAG 2.1 AA) and **Anthropic's `design-critique`** from the `design` plugin (first impression, usability, hierarchy, consistency); see section 6.
 **Status:** findings only. No app code has been changed.
 
 ## How the audit was run
@@ -120,6 +120,61 @@ Reviewed from guide images 06, 09 and 22 and from `ClientForm.tsx`:
 | 5 | `impeccable polish` | P3-1, P3-2, P3-3, then re-run this audit | S |
 
 After the fixes, re-run axe at 1440 and 390 px. The target is **zero axe violations** and **no horizontal overflow**, and the Impeccable score should reach about 16–17/20.
+
+## 6. Anthropic `design-critique` (design plugin)
+
+A second opinion using Anthropic's critique framework. It confirms sections 1–2 and adds **6 new findings** (marked **NEW**).
+
+### Overall impression
+Calm, trustworthy and clearly "agency-grade": the forest/mint palette and big black headings feel premium, and the overview tells you in two seconds where the client stands (6/7). The biggest opportunity is **guiding the next action**. Done steps and pending steps currently look and act the same.
+
+### First impression (2 seconds)
+- **What draws the eye first:** the H1 "Foundation overview" and the large "6/7". Correct. That is the question an account manager has.
+- **Purpose:** clear on every screen thanks to the eyebrow + H1 + one-line description pattern.
+- **Emotional reaction:** organised and serious. Right for a client-data tool.
+
+### Usability
+
+| Finding | Severity | Recommendation |
+|---|---|---|
+| **NEW** The one pending checklist step ("07 Naming convention set up") has the same small outline "Review" button as the six completed steps. The next thing to do is not emphasised. | 🟡 Moderate | Give the first incomplete step a primary button with a verb ("Set up naming →"). Completed rows can drop to a quiet "View" link. |
+| **NEW** Numbering contradicts itself. Naming is "07" in the checklist, "06 · Standardization" on the card and "01 · Naming convention" in the roadmap sidebar. Users who say "step 6" will mean different things. | 🟡 Moderate | Use numbers in one place only (the checklist), or drop numbers on the cards and roadmap. |
+| **NEW** Assets › Client assets lists 9 rows of equal weight, and 8 say "Not supplied". The two supplied items are lost among empties, and the same URL appears twice under Brand landing pages. | 🟡 Moderate | Add a summary line ("2 of 9 supplied"), sort supplied items first, collapse empty ones into a "Still missing" list with a "Request from client" action. Deduplicate URLs on display. |
+| Sidebar misses Questionnaire, Assets and Naming (same as P1-5). | 🟡 Moderate | See P1-5. |
+| Phone layout broken (same as P1-1). | 🔴 Critical once clients or staff use phones | See P1-1. |
+
+### Visual hierarchy
+- **Reading flow:** banner → eyebrow → H1 → checklist → card grid. Logical, top to bottom.
+- **Emphasis:** good for status, weak for action. The only filled buttons on the overview are "Open questionnaire" (already submitted) and the active nav item. The primary colour is spent on a finished step.
+- **Whitespace:** generous and even inside cards.
+
+### Consistency
+
+| Element | Issue | Recommendation |
+|---|---|---|
+| **NEW** Page width | The demo banner runs to 1408 px, but the content stops at about 1310 px (overview, assets) or 1180 px (questionnaire). Three different right edges. | One max-width container for banner and content on every page. |
+| **NEW** Status pills | "Complete", "Submitted", "Pending" and "Setup / review required" use about 11 px text in green-on-mint or amber-on-cream. They read as faint and vary in wording for the same idea. | One `StatusPill` with fixed wording (Done · In review · To do) and ≥4.5:1 text. |
+| Buttons | Primary, outline and text styles are used consistently. | Keep. |
+| Numbering | See the usability table. | — |
+
+### Accessibility
+- **Colour contrast:** primary buttons and headings pass. Muted text and small pills fail (P1-2, plus the pill note above).
+- **Touch targets:** buttons are fine (about 32–40 px). Text links are too small (P2-4).
+- **Text readability:** body 14–16 px Lato with comfortable line height. Eyebrows at 11 px uppercase are at the lower limit.
+- **Alt text:** no informative images in Module 00. N/A.
+
+### What works well
+- The eyebrow → H1 → description pattern on every page makes orientation instant.
+- The checklist + progress bar + "6/7" is the right summary for an account manager.
+- Empty states tell you what to do next ("Use '+ Add manual entry' to propose research").
+- The brand foundation board (Audience, Persona, Angles, Sub-angles, UMP, UMS) mirrors how the agency already thinks, so the domain language matches (H2).
+
+### Priority recommendations
+1. **Make it work on phones** (P1-1). This is the largest gap, and it is one file.
+2. **Point at the next action.** Primary button on the first incomplete checklist step, and one numbering system. Small effort, large clarity gain.
+3. **Fix the readability tokens.** Darker muted text plus one accessible `StatusPill` (P1-2 and the pill note).
+
+> These 6 new findings fit in the existing fix order: next action, numbering and the assets summary go with **`clarify`/`layout`**. Page width and the status pill go with **`polish`**.
 
 ## 5. Evidence
 
